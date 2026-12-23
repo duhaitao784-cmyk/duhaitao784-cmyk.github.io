@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "site": "duhaitao784-cmyk.github.io",
+  "checked_at": "2026-12-24T00:39:37+08:00",
+  "posts": {
+    "post-3": {
+      "title": "国内如何订阅 ChatGPT Plus？招商银行万事达卡 + Google Play 订阅教程",
+      "path": "post/3.html",
+      "active": true,
+      "observed": 3,
+      "observed_at": "2026-12-24T00:39:37+08:00",
+      "views": 3,
+      "saved_at": "2026-12-24T00:39:37+08:00",
+      "status": "ok"
+    },
+    "post-1": {
+      "title": "写在第一篇：把想明白的事记下来",
+      "path": "post/1.html",
+      "active": true,
+      "observed": 0,
+      "observed_at": "2026-12-24T00:39:37+08:00",
+      "views": 0,
+      "saved_at": "2026-12-24T00:39:37+08:00",
+      "status": "ok"
+    }
+  }
+}
