@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/journal.css?v=6"><script src="/journal.js?v=6" defer></script><script src="/views.js?v=5" defer></script>
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/370640980?v=4"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="*2026 年 12 月 24 日 · 人工智能 · 阅读时间约 5 分钟*
+
+随着 AI 编程工具的不断发展，越来越多的人开始使用 Claude Code、Codex 等工具辅助编程、项目开发以及科研工作。">
+<meta property="og:title" content="如何在 Claude Code 中接入 DeepSeek？Windows、Linux、macOS 完整配置教程">
+<meta property="og:description" content="*2026 年 12 月 24 日 · 人工智能 · 阅读时间约 5 分钟*
+
+随着 AI 编程工具的不断发展，越来越多的人开始使用 Claude Code、Codex 等工具辅助编程、项目开发以及科研工作。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://duhaitao784-cmyk.github.io/post/5.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/370640980?v=4">
+<title>如何在 Claude Code 中接入 DeepSeek？Windows、Linux、macOS 完整配置教程</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">如何在 Claude Code 中接入 DeepSeek？Windows、Linux、macOS 完整配置教程</h1>
+<div class="title-right">
+    <a href="https://duhaitao784-cmyk.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/duhaitao784-cmyk/duhaitao784-cmyk.github.io/issues/5" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p><em>2026 年 12 月 24 日 · 人工智能 · 阅读时间约 5 分钟</em></p>
+<p>随着 AI 编程工具的不断发展，越来越多的人开始使用 Claude Code、Codex 等工具辅助编程、项目开发以及科研工作。</p>
+<p>其中，Claude Code 凭借代码理解、文件操作以及自动化执行能力，受到了许多开发者的喜爱。</p>
+<p>那么，有没有一种方法，既能够使用 Claude Code 的编程工具，又能够使用 DeepSeek 提供的大语言模型呢？</p>
+<p>答案是可以的。</p>
+<p>目前，DeepSeek 官方已经提供了兼容 Anthropic API 格式的接口。通过简单的配置，就可以让 Claude Code 调用 DeepSeek 模型。</p>
+<p>这篇文章以终端版 Claude Code 为例，介绍 Windows、Linux 和 macOS 三个系统的安装方法。配置阶段只需要编辑一个 <code class="notranslate">settings.json</code> 文件，三个系统都可以使用同一份配置。</p>
+<h2>一、Claude Code 和 Claude 有什么区别？</h2>
+<p>在介绍配置方法之前，我们首先需要区分两个概念。</p>
+<ul>
+<li><strong>Claude Code</strong> 是 Anthropic 推出的 AI 编程工具。</li>
+<li><strong>Claude</strong> 是 Anthropic 推出的大语言模型系列。</li>
+</ul>
+<p>在日常使用过程中，我们通常将两者结合起来使用。它们分别承担着不同的工作。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>功能</th>
+<th align="center">Claude Code</th>
+<th align="center">大语言模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提供终端交互界面</td>
+<td align="center">✓</td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>读取项目文件</td>
+<td align="center">✓</td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>理解代码逻辑</td>
+<td align="center"></td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>分析程序错误</td>
+<td align="center"></td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>生成代码</td>
+<td align="center"></td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>执行终端命令</td>
+<td align="center">✓</td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>修改本地文件</td>
+<td align="center">✓</td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>制定任务执行方案</td>
+<td align="center"></td>
+<td align="center">✓</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>简单来说，Claude Code 负责提供工具和执行环境，大语言模型负责理解需求、分析问题以及生成解决方案。</p>
+<p>因此，只要其他大语言模型提供了兼容的 API 接口，就有机会接入 Claude Code。DeepSeek 就提供了这样的接口。</p>
+<h2>二、接入 DeepSeek 的基本原理</h2>
+<p>默认情况下，Claude Code 的工作流程可以简单表示为下图。</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 346" role="img" aria-label="用户输入需求，Claude Code 通过 Anthropic API 调用 Claude 模型。模型将分析结果和工具调用请求返回 Claude Code，由它对本地项目执行文件操作和命令。" style="display:block;width:100%;max-width:520px;height:auto;margin:24px auto;font-family:system-ui,sans-serif"><g stroke="var(--muted, #777)" stroke-width="1.5" fill="none" stroke-linejoin="round"><path d="M220 50V77M176 119V142H106V166M264 119V142H334V166M106 208V230M334 208V230M106 272V301H220V119"/></g><g fill="var(--muted, #777)"><path transform="translate(220 77) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(106 166) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(334 166) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(106 230) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(334 230) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(220 119) rotate(180)" d="M-4 -7H4L0 0Z"/></g><rect x="143" y="8" width="154" height="42" rx="21" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="220" y="34.5" fill="var(--ink, currentColor)" font-size="16" font-weight="500" text-anchor="middle">用户输入需求</text><rect x="137" y="77" width="166" height="42" rx="10" fill="var(--ink, currentColor)" stroke="var(--ink, currentColor)"/><text x="220" y="103.5" fill="var(--page, #fff)" font-size="16" font-weight="600" text-anchor="middle">Claude Code</text><rect x="9" y="166" width="194" height="42" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="106" y="192.5" fill="var(--ink, currentColor)" font-size="16" font-weight="500" text-anchor="middle">Anthropic API</text><rect x="9" y="230" width="194" height="42" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="106" y="256.5" fill="var(--ink, currentColor)" font-size="16" font-weight="500" text-anchor="middle">Claude 模型</text><rect x="237" y="166" width="194" height="42" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="334" y="192.5" fill="var(--ink, currentColor)" font-size="15" font-weight="500" text-anchor="middle">读写文件、执行命令</text><rect x="237" y="230" width="194" height="42" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="334" y="256.5" fill="var(--ink, currentColor)" font-size="16" font-weight="500" text-anchor="middle">本地项目</text><text x="162" y="326" fill="var(--muted, #777)" font-size="14" font-weight="500" text-anchor="middle">返回分析结果和工具调用请求</text></svg></p>
+<p>当我们修改 API 地址、身份验证信息以及模型名称以后，工作流程就会变成下面这样。</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 346" role="img" aria-label="用户输入需求，Claude Code 通过 DeepSeek 兼容接口 调用 DeepSeek 模型。模型将分析结果和工具调用请求返回 Claude Code，由它对本地项目执行文件操作和命令。" style="display:block;width:100%;max-width:520px;height:auto;margin:24px auto;font-family:system-ui,sans-serif"><g stroke="var(--muted, #777)" stroke-width="1.5" fill="none" stroke-linejoin="round"><path d="M220 50V77M176 119V142H106V166M264 119V142H334V166M106 208V230M334 208V230M106 272V301H220V119"/></g><g fill="var(--muted, #777)"><path transform="translate(220 77) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(106 166) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(334 166) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(106 230) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(334 230) rotate(0)" d="M-4 -7H4L0 0Z"/><path transform="translate(220 119) rotate(180)" d="M-4 -7H4L0 0Z"/></g><rect x="143" y="8" width="154" height="42" rx="21" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="220" y="34.5" fill="var(--ink, currentColor)" font-size="16" font-weight="500" text-anchor="middle">用户输入需求</text><rect x="137" y="77" width="166" height="42" rx="10" fill="var(--ink, currentColor)" stroke="var(--ink, currentColor)"/><text x="220" y="103.5" fill="var(--page, #fff)" font-size="16" font-weight="600" text-anchor="middle">Claude Code</text><rect x="9" y="166" width="194" height="42" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="106" y="192.5" fill="var(--ink, currentColor)" font-size="16" font-weight="500" text-anchor="middle">DeepSeek 兼容接口</text><rect x="9" y="230" width="194" height="42" rx="10" fill="var(--ink, currentColor)" stroke="var(--ink, currentColor)"/><text x="106" y="256.5" fill="var(--page, #fff)" font-size="16" font-weight="600" text-anchor="middle">DeepSeek 模型</text><rect x="237" y="166" width="194" height="42" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="334" y="192.5" fill="var(--ink, currentColor)" font-size="15" font-weight="500" text-anchor="middle">读写文件、执行命令</text><rect x="237" y="230" width="194" height="42" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ddd)"/><text x="334" y="256.5" fill="var(--ink, currentColor)" font-size="16" font-weight="500" text-anchor="middle">本地项目</text><text x="162" y="326" fill="var(--muted, #777)" font-size="14" font-weight="500" text-anchor="middle">返回分析结果和工具调用请求</text></svg></p>
+<p>整个过程中，Claude Code 依然负责本地项目的操作，模型推理请求则由 DeepSeek 处理。</p>
+<p>DeepSeek 官方提供的 Anthropic 兼容接口地址为</p>
+<pre lang="text" class="notranslate"><code class="notranslate">https://api.deepseek.com/anthropic
+</code></pre>
+<p>该接口支持流式输出、工具调用以及思考模式等功能，因此不需要额外部署 API 格式转换服务。具体支持范围可以查看 <a href="https://api-docs.deepseek.com/zh-cn/guides/anthropic_api/" rel="nofollow">DeepSeek 的 Anthropic API 兼容性说明</a>。</p>
+<blockquote>
+<p><strong>注意</strong></p>
+<p>这是 DeepSeek 提供的兼容方案。<a href="https://code.claude.com/docs/en/llm-gateway" rel="nofollow">Anthropic 官方文档</a>说明，Anthropic 不为通过网关调用非 Claude 模型提供官方支持，部分功能可能存在兼容性差异。</p>
+</blockquote>
+<h2>三、准备工作</h2>
+<p>开始之前，需要准备以下几样东西。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>所需项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电脑</td>
+<td>Windows、Linux 或 macOS</td>
+</tr>
+<tr>
+<td>终端</td>
+<td>用于安装和启动 Claude Code</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>AI 编程客户端</td>
+</tr>
+<tr>
+<td>DeepSeek 账号</td>
+<td>用于申请 API Key</td>
+</tr>
+<tr>
+<td>DeepSeek API Key</td>
+<td>用于身份验证</td>
+</tr>
+<tr>
+<td>DeepSeek API 余额</td>
+<td>用于支付模型调用费用</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>需要注意的是，DeepSeek 网页端和 API 开放平台采用不同的使用方式。通过 Claude Code 调用 DeepSeek API 会根据实际 Token 用量产生费用。</p>
+<h2>四、下载并安装 Claude Code</h2>
+<p>目前 Claude Code 已经支持原生安装，无需提前安装 Node.js，也不需要使用 npm 进行安装。</p>
+<p>根据自己的操作系统，选择下面对应的<a href="https://code.claude.com/docs/zh-CN/setup" rel="nofollow">官方安装命令</a>即可。如果已经安装过 Claude Code，可以直接跳过这一部分。</p>
+<h3>1. Windows</h3>
+<p>打开 PowerShell，执行以下命令。</p>
+<div class="highlight highlight-source-powershell"><pre class="notranslate">irm https:<span class="pl-k">//</span>claude.ai<span class="pl-k">/</span>install.ps1 <span class="pl-k">|</span> iex</pre></div>
+<p>如果使用的是 CMD 命令提示符，则执行下面这条命令。它会下载、执行并删除当前目录下的 <code class="notranslate">install.cmd</code>，请先确认该目录中没有需要保留的同名文件。</p>
+<div class="highlight highlight-source-batchfile"><pre class="notranslate">curl -fsSL https://claude.ai/install.cmd -o install.cmd <span class="pl-k">&amp;&amp;</span> install.cmd <span class="pl-k">&amp;&amp;</span> <span class="pl-k">del</span> install.cmd</pre></div>
+<p>建议 Windows 用户额外安装 <a href="https://git-scm.com/downloads" rel="nofollow">Git for Windows</a>，以便使用 Git Bash 等相关工具。</p>
+<h3>2. Linux</h3>
+<p>打开终端，执行以下命令。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -fsSL https://claude.ai/install.sh <span class="pl-k">|</span> bash</pre></div>
+<h3>3. macOS</h3>
+<p>打开终端（Terminal），执行以下命令。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -fsSL https://claude.ai/install.sh <span class="pl-k">|</span> bash</pre></div>
+<h3>4. 检查是否安装成功</h3>
+<p>等待安装完成以后，重新打开一个终端窗口，执行以下命令。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">claude --version</pre></div>
+<p>如果能够正常显示 Claude Code 的版本号，说明已经安装成功。</p>
+<p>采用官方原生安装方式还有一个好处，Claude Code 支持在后台自动更新，后续不需要频繁手动下载安装新版本。</p>
+<h2>五、申请 DeepSeek API Key</h2>
+<h3>1. 登录 DeepSeek 开放平台</h3>
+<p>打开 <a href="https://platform.deepseek.com/" rel="nofollow">DeepSeek 开放平台</a>，使用自己的 DeepSeek 账号登录。</p>
+<h3>2. 创建 API Key</h3>
+<p>进入 <a href="https://platform.deepseek.com/api_keys" rel="nofollow">API Keys 管理页面</a>，创建一个新的 API Key。名称可以根据自己的使用场景填写，例如 <code class="notranslate">Claude-Code</code>。</p>
+<p>创建完成后，复制并妥善保存生成的 API Key。</p>
+<p>一般情况下，密钥的格式类似于下面这样。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+</code></pre>
+<h3>3. 充值 API 余额</h3>
+<p>根据自己的实际使用需求进行充值。</p>
+<p>建议第一次使用时先进行小额充值，确认能够正常调用以后，再根据自己的使用情况决定后续充值金额。</p>
+<blockquote>
+<p><strong>安全提醒</strong></p>
+<p>API Key 相当于调用模型的身份凭证。不要将真实密钥上传到 GitHub 公开仓库，也不要直接发布在博客、聊天截图或者其他公开平台中。</p>
+</blockquote>
+<h2>六、配置 DeepSeek API</h2>
+<p>完成 Claude Code 的安装，并且获得 DeepSeek API Key 以后，就可以开始配置了。</p>
+<p>Claude Code 支持通过 <code class="notranslate">settings.json</code> 文件管理环境变量。我们只需要将相关参数填写到配置文件中，保存后即可长期使用，无需每次启动时重新输入环境变量。</p>
+<h3>1. 找到配置文件</h3>
+<p>不同操作系统的<a href="https://code.claude.com/docs/zh-CN/settings" rel="nofollow">用户级配置文件</a>位置如下。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>操作系统</th>
+<th>配置文件路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code class="notranslate">%USERPROFILE%\.claude\settings.json</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code class="notranslate">~/.claude/settings.json</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code class="notranslate">~/.claude/settings.json</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h4>Windows 用户</h4>
+<p>按下键盘上的 <code class="notranslate">Win + R</code>，输入以下路径。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">%USERPROFILE%\.claude
+</code></pre>
+<p>按下回车，即可进入 Claude Code 的用户配置目录。</p>
+<p>找到 <code class="notranslate">settings.json</code> 文件，使用记事本或者 VS Code 打开。</p>
+<h4>Linux 用户</h4>
+<p>打开文件管理器，进入个人主目录，按下 <code class="notranslate">Ctrl + H</code> 显示隐藏文件，找到 <code class="notranslate">.claude</code> 文件夹。</p>
+<p>打开其中的 <code class="notranslate">settings.json</code> 文件。</p>
+<h4>macOS 用户</h4>
+<p>打开访达（Finder），按下 <code class="notranslate">Command + Shift + G</code>，输入以下路径。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">~/.claude
+</code></pre>
+<p>找到并打开 <code class="notranslate">settings.json</code> 文件。</p>
+<blockquote>
+<p>如果不存在 <code class="notranslate">.claude</code> 文件夹或者 <code class="notranslate">settings.json</code> 文件，可以手动创建。</p>
+<p>Windows 用户需要特别注意文件扩展名，避免创建成 <code class="notranslate">settings.json.txt</code>。</p>
+</blockquote>
+<h3>2. 复制配置内容</h3>
+<p>如果是新建的空文件，直接将以下内容复制进去。如果文件里已经有配置，请先看下一小节的合并示例。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"env"</span>: {
+    <span class="pl-ent">"ANTHROPIC_BASE_URL"</span>: <span class="pl-s"><span class="pl-pds">"</span>https://api.deepseek.com/anthropic<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_AUTH_TOKEN"</span>: <span class="pl-s"><span class="pl-pds">"</span>替换为你的DeepSeek API Key<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash[1m]<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_DEFAULT_OPUS_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash[1m]<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_DEFAULT_SONNET_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash[1m]<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_DEFAULT_HAIKU_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"CLAUDE_CODE_SUBAGENT_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"CLAUDE_CODE_EFFORT_LEVEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>max<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"CLAUDE_CODE_AUTO_COMPACT_WINDOW"</span>: <span class="pl-s"><span class="pl-pds">"</span>786432<span class="pl-pds">"</span></span>
+  }
+}</pre></div>
+<p>以上配置参数参考了 <a href="https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/claude_code/" rel="nofollow">DeepSeek 官方提供的 Claude Code 接入文档</a>，并按照 <a href="https://code.claude.com/docs/en/llm-gateway-connect" rel="nofollow">Claude Code 配置文件的写法</a>整理成 JSON。</p>
+<p>三个操作系统使用相同的配置内容。</p>
+<p><strong>通常情况下，你只需要修改其中一行。</strong></p>
+<pre lang="text" class="notranslate"><code class="notranslate">"ANTHROPIC_AUTH_TOKEN": "替换为你的DeepSeek API Key",
+</code></pre>
+<p>将其替换为自己刚刚申请的 API Key，例如</p>
+<pre lang="text" class="notranslate"><code class="notranslate">"ANTHROPIC_AUTH_TOKEN": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+</code></pre>
+<p>注意保留英文双引号和这一行末尾的逗号。</p>
+<p>修改完成以后，保存文件即可。</p>
+<h3>3. 如果原来的配置文件已经有内容怎么办？</h3>
+<p>如果你之前已经使用过 Claude Code，那么 <code class="notranslate">settings.json</code> 中可能已经存在其他配置。</p>
+<p>例如，原来的文件中已经设置了语言。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"language"</span>: <span class="pl-s"><span class="pl-pds">"</span>Chinese<span class="pl-pds">"</span></span>
+}</pre></div>
+<p>此时，需要保留原有配置，将 DeepSeek 的相关参数合并进去。</p>
+<p>合并后的完整内容如下。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"language"</span>: <span class="pl-s"><span class="pl-pds">"</span>Chinese<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"env"</span>: {
+    <span class="pl-ent">"ANTHROPIC_BASE_URL"</span>: <span class="pl-s"><span class="pl-pds">"</span>https://api.deepseek.com/anthropic<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_AUTH_TOKEN"</span>: <span class="pl-s"><span class="pl-pds">"</span>替换为你的DeepSeek API Key<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash[1m]<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_DEFAULT_OPUS_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash[1m]<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_DEFAULT_SONNET_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash[1m]<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"ANTHROPIC_DEFAULT_HAIKU_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"CLAUDE_CODE_SUBAGENT_MODEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"CLAUDE_CODE_EFFORT_LEVEL"</span>: <span class="pl-s"><span class="pl-pds">"</span>max<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"CLAUDE_CODE_AUTO_COMPACT_WINDOW"</span>: <span class="pl-s"><span class="pl-pds">"</span>786432<span class="pl-pds">"</span></span>
+  }
+}</pre></div>
+<p>如果已经存在 <code class="notranslate">env</code> 字段，则直接在原有的 <code class="notranslate">env</code> 内部添加或修改对应参数。如果之前配置过其他服务，请先确认没有遗留的 <code class="notranslate">ANTHROPIC_API_KEY</code> 或其他凭据与当前设置冲突。</p>
+<p>配置时需要注意以下几点。</p>
+<ul>
+<li>修改之前建议备份原来的配置文件。</li>
+<li>不要重复创建 <code class="notranslate">env</code> 字段。</li>
+<li>使用英文双引号和英文逗号。</li>
+<li>最后一项参数后面不要添加逗号。</li>
+<li>JSON 文件中不要添加 <code class="notranslate">//</code> 注释。</li>
+</ul>
+<h3>4. 各个配置参数的含义</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>配置参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">ANTHROPIC_BASE_URL</code></td>
+<td>指定 DeepSeek API 接口地址</td>
+</tr>
+<tr>
+<td><code class="notranslate">ANTHROPIC_AUTH_TOKEN</code></td>
+<td>指定 DeepSeek API 密钥</td>
+</tr>
+<tr>
+<td><code class="notranslate">ANTHROPIC_MODEL</code></td>
+<td>指定默认主模型</td>
+</tr>
+<tr>
+<td><code class="notranslate">ANTHROPIC_DEFAULT_OPUS_MODEL</code></td>
+<td>指定 Opus 对应的模型</td>
+</tr>
+<tr>
+<td><code class="notranslate">ANTHROPIC_DEFAULT_SONNET_MODEL</code></td>
+<td>指定 Sonnet 对应的模型</td>
+</tr>
+<tr>
+<td><code class="notranslate">ANTHROPIC_DEFAULT_HAIKU_MODEL</code></td>
+<td>指定 Haiku 对应的模型</td>
+</tr>
+<tr>
+<td><code class="notranslate">CLAUDE_CODE_SUBAGENT_MODEL</code></td>
+<td>指定子智能体使用的模型</td>
+</tr>
+<tr>
+<td><code class="notranslate">CLAUDE_CODE_EFFORT_LEVEL</code></td>
+<td>设置模型的推理强度</td>
+</tr>
+<tr>
+<td><code class="notranslate">CLAUDE_CODE_AUTO_COMPACT_WINDOW</code></td>
+<td>设置上下文自动压缩窗口</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>其中，有几个参数值得单独介绍。</p>
+<h4>ANTHROPIC_BASE_URL</h4>
+<p>这个参数决定了 Claude Code 将模型请求发送到哪个服务器。</p>
+<p>我们将其设置为 DeepSeek 官方提供的 Anthropic 兼容接口。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">https://api.deepseek.com/anthropic
+</code></pre>
+<h4>ANTHROPIC_MODEL</h4>
+<p>这个参数决定了 Claude Code 默认使用的大语言模型。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">"ANTHROPIC_MODEL": "deepseek-flash[1m]"
+</code></pre>
+<p>其中，<code class="notranslate">[1m]</code> 表示使用百万 Token 级别的上下文窗口。</p>
+<h4>CLAUDE_CODE_EFFORT_LEVEL</h4>
+<p>这个参数用于控制模型的推理强度。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">"CLAUDE_CODE_EFFORT_LEVEL": "max"
+</code></pre>
+<p>当前配置采用最高推理强度，适用于复杂代码分析、项目开发以及需要深入推理的任务，同时也可能增加 Token 消耗和响应时间。</p>
+<h3>5. 关于 API Key 的安全问题</h3>
+<p>通过 <code class="notranslate">settings.json</code> 配置 API Key 的方式非常方便，但也意味着 <strong>API Key 会以明文形式保存在自己的电脑上</strong>。</p>
+<p>因此，建议注意以下几点。</p>
+<ul>
+<li>使用个人用户目录下的配置文件。该配置会影响这台电脑上当前用户的多个项目。</li>
+<li>不要将包含密钥的配置文件或备份上传到 GitHub。</li>
+<li>不要将真实密钥写入项目共享的 <code class="notranslate">.claude/settings.json</code>。</li>
+<li>截图分享配置时，记得隐藏 API Key。</li>
+<li>如果密钥意外泄露，及时在 DeepSeek 开放平台将其删除并重新创建。</li>
+</ul>
+<h2>七、启动 Claude Code</h2>
+<p>配置完成以后，如果之前已经打开了 Claude Code，需要先将其退出，然后重新启动。</p>
+<p>进入自己的项目目录，在终端中执行以下命令。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">claude</pre></div>
+<p>Claude Code 启动时会自动读取用户目录中的 <code class="notranslate">settings.json</code> 配置文件。</p>
+<p>此后，每次启动都不需要重新配置环境变量，也不需要重复输入 API Key。</p>
+<p>首次测试时，建议使用一个不包含个人隐私和敏感代码的项目目录。</p>
+<h2>八、验证是否成功接入 DeepSeek</h2>
+<p>进入 Claude Code 的交互界面以后，输入以下命令。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">/status
+</code></pre>
+<p>重点检查以下信息。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>检查项目</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anthropic base URL</td>
+<td><code class="notranslate">https://api.deepseek.com/anthropic</code></td>
+</tr>
+<tr>
+<td>Auth token</td>
+<td><code class="notranslate">ANTHROPIC_AUTH_TOKEN</code></td>
+</tr>
+<tr>
+<td>Model</td>
+<td>对应的 DeepSeek 模型</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>确认配置正确以后，可以尝试发送一条简单的编程需求。</p>
+<blockquote>
+<p>帮我使用 Python 编写一个计算斐波那契数列的程序，保存为 fibonacci.py，并运行程序输出前 10 项。</p>
+</blockquote>
+<p>如果 Claude Code 能够正常分析需求、请求工具权限、创建文件并执行程序，说明基本的模型调用和工具协作功能已经可以正常使用。</p>
+<p>最后，登录 <a href="https://platform.deepseek.com/" rel="nofollow">DeepSeek 开放平台</a>，查看 API 调用记录和 Token 消耗情况。</p>
+<p>直接询问模型“你是什么模型”并不能作为可靠的验证依据，建议结合接口地址和实际用量进行判断。</p>
+<h2>九、使用 DeepSeek 需要多少钱？</h2>
+<p>根据 DeepSeek 官方截至 2026 年 12 月 24 日公布的 API 价格，目前主要有以下两种模型可供选择。</p>
+<p>以下价格均以人民币、每百万 Token 为单位。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>计费项目</th>
+<th align="right">DeepSeek Flash</th>
+<th align="right">DeepSeek V4 Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入（缓存命中）</td>
+<td align="right">0.02～0.04 元</td>
+<td align="right">0.15～0.30 元</td>
+</tr>
+<tr>
+<td>输入（缓存未命中）</td>
+<td align="right">1～2 元</td>
+<td align="right">4.5～9 元</td>
+</tr>
+<tr>
+<td>输出</td>
+<td align="right">4～8 元</td>
+<td align="right">13.5～27 元</td>
+</tr>
+<tr>
+<td>上下文长度</td>
+<td align="right">1M</td>
+<td align="right">1M</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>目前 DeepSeek 采用高峰时段和空闲时段差异化计费。北京时间周一至周五（不含中国法定节假日）09:00 至 12:00、14:00 至 18:00 为高峰时段，其余时间为空闲时段。具体价格以<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" rel="nofollow">官方最新公告</a>为准。</p>
+<p>举一个简单的例子。假设使用 DeepSeek Flash 完成一次编程任务，总共消耗了以下数量的 Token。</p>
+<ul>
+<li>输入 100,000 Token，全部缓存未命中。</li>
+<li>输出 20,000 Token。</li>
+</ul>
+<p>按照高峰时段的价格计算。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">费用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入费用</td>
+<td align="right">0.20 元</td>
+</tr>
+<tr>
+<td>输出费用</td>
+<td align="right">0.16 元</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td align="right"><strong>0.36 元</strong></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>按照空闲时段的价格计算，则只需要 <strong>0.18 元</strong>。</p>
+<p>当然，这只是一个按照指定 Token 数量计算的示例。实际编程过程中，Claude Code 可能会多次调用模型、读取文件以及执行工具，复杂任务的实际消耗可能明显更高。</p>
+<h2>十、常见问题</h2>
+<h3>1. 接入 DeepSeek 以后，使用的还是 Claude 模型吗？</h3>
+<p>使用的编程工具依然是 Claude Code，实际进行推理和生成代码的模型已经变成了 DeepSeek。</p>
+<p>因此，最终的代码质量、推理能力和任务完成效果也会受到 DeepSeek 模型能力的影响。</p>
+<h3>2. 是否需要在本地部署 DeepSeek？</h3>
+<p>不需要。</p>
+<p>Claude Code 安装在自己的电脑上，模型推理在 DeepSeek 的云端服务器完成。</p>
+<p>因此，使用这种方式不需要下载模型权重，也不需要高性能显卡。</p>
+<h3>3. 为什么出现 401、402 或 429 错误？</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>错误代码</th>
+<th>可能原因</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>请求参数或模型名称错误</td>
+<td>检查模型名称与请求配置</td>
+</tr>
+<tr>
+<td>401</td>
+<td>身份验证失败</td>
+<td>检查 API Key</td>
+</tr>
+<tr>
+<td>402</td>
+<td>API 余额不足</td>
+<td>检查账户余额</td>
+</tr>
+<tr>
+<td>429</td>
+<td>请求速率达到上限</td>
+<td>降低请求频率或并发数量</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>具体错误信息可以参考 <a href="https://api-docs.deepseek.com/zh-cn/quick_start/error_codes/" rel="nofollow">DeepSeek 官方错误码文档</a>。</p>
+<h3>4. 如何恢复原来的 Claude Code？</h3>
+<p>退出 Claude Code，恢复之前备份的 <code class="notranslate">settings.json</code> 文件，或者只删除本次添加的 DeepSeek 配置，并将修改过的字段恢复为原来的值。</p>
+<p>恢复时要同时检查接口地址和密钥，避免将其他服务的凭据发送到错误的接口。保存文件以后，重新启动 Claude Code，使用 <code class="notranslate">/status</code> 确认配置已经恢复。</p>
+<h3>5. 本地代码会被发送到 DeepSeek 吗？</h3>
+<p>会。</p>
+<p>当 Claude Code 需要模型分析代码时，相关的文件内容、提示词以及工具执行结果可能会作为模型上下文发送到 DeepSeek 的服务器。</p>
+<p>因此，对于涉及商业机密、未公开科研成果、个人隐私以及重要身份凭证的项目，需要提前评估数据安全要求。</p>
+<h2>十一、总结</h2>
+<p>通过 DeepSeek 提供的 Anthropic 兼容接口，我们可以将 Claude Code 与 DeepSeek 结合起来使用。</p>
+<p>整个方案主要由三个部分组成。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>组成部分</th>
+<th>负责的工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>本地文件操作、命令执行、任务管理</td>
+</tr>
+<tr>
+<td>DeepSeek API</td>
+<td>模型推理、代码生成、问题分析</td>
+</tr>
+<tr>
+<td>本地计算机</td>
+<td>项目存储和程序运行</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>这种方案提供了一种更加灵活的 AI 编程工具使用方式。对于个人开发者、学生以及科研工作者而言，也多了一种值得尝试的选择。</p>
+<p>当然，接入不同的大语言模型以后，实际使用体验也会有所不同。</p>
+<p>选择适合自己任务的模型和工具，才是提高工作效率的关键。</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li><a href="https://code.claude.com/docs/zh-CN/setup" rel="nofollow">Claude Code 官方安装文档</a></li>
+<li><a href="https://code.claude.com/docs/zh-CN/settings" rel="nofollow">Claude Code 用户配置说明</a></li>
+<li><a href="https://code.claude.com/docs/en/env-vars" rel="nofollow">Claude Code 环境变量说明</a></li>
+<li><a href="https://code.claude.com/docs/en/llm-gateway-connect" rel="nofollow">Claude Code 接口与凭据配置</a></li>
+<li><a href="https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/claude_code/" rel="nofollow">DeepSeek 官方接入 Claude Code 教程</a></li>
+<li><a href="https://api-docs.deepseek.com/zh-cn/guides/anthropic_api/" rel="nofollow">DeepSeek Anthropic API 兼容性说明</a></li>
+<li><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" rel="nofollow">DeepSeek 官方模型及价格</a></li>
+<li><a href="https://api-docs.deepseek.com/zh-cn/quick_start/error_codes/" rel="nofollow">DeepSeek 官方错误码说明</a></li>
+</ul></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://duhaitao784-cmyk.github.io">Haitao's Blog</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if(""!=""){
+    var startSite=new Date("");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行"+diffDay+"天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek v2.22 https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+</script>
+
+
+</html>
