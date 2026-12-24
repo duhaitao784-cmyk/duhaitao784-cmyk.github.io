@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/journal.css?v=6"><script src="/journal.js?v=6" defer></script><script src="/views.js?v=5" defer></script>
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/370640980?v=4"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="*2026 年 12 月 24 日 · 人工智能 · 阅读时间约 3 分钟*
+
+在使用 Codex 的过程中，可能会遇到一个非常奇怪的现象。">
+<meta property="og:title" content="Windows 开了系统代理，为什么 Codex 还要重连 5 次？">
+<meta property="og:description" content="*2026 年 12 月 24 日 · 人工智能 · 阅读时间约 3 分钟*
+
+在使用 Codex 的过程中，可能会遇到一个非常奇怪的现象。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://duhaitao784-cmyk.github.io/post/4.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/370640980?v=4">
+<title>Windows 开了系统代理，为什么 Codex 还要重连 5 次？</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">Windows 开了系统代理，为什么 Codex 还要重连 5 次？</h1>
+<div class="title-right">
+    <a href="https://duhaitao784-cmyk.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/duhaitao784-cmyk/duhaitao784-cmyk.github.io/issues/4" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p><em>2026 年 12 月 24 日 · 人工智能 · 阅读时间约 3 分钟</em></p>
+<p>在使用 Codex 的过程中，可能会遇到一个非常奇怪的现象。</p>
+<p>明明已经开启了系统代理，浏览器可以正常访问 ChatGPT，网络速度也没有问题，但是每次在 Codex 中创建新对话、发送消息时，总是会出现下面的提示。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">Reconnecting... 1/5
+Reconnecting... 2/5
+Reconnecting... 3/5
+Reconnecting... 4/5
+Reconnecting... 5/5
+</code></pre>
+<p>经过漫长的等待，Codex 最终又能够正常回答问题。</p>
+<p>更奇怪的是，第一条消息可能需要等待一两分钟，而后续的消息却只需要几秒钟。</p>
+<p>那么，为什么会出现这种情况？为什么偏偏是重连 5 次？又该如何解决？</p>
+<h2>一、为什么恰好重连 5 次？</h2>
+<p>通过查看 OpenAI 在 GitHub 上公开的 <a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/model-provider-info/src/lib.rs#L75-L81">Codex 源代码</a>，可以发现两个与网络重试有关的配置参数。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>配置参数</th>
+<th align="right">默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">request_max_retries</code></td>
+<td align="right">4</td>
+<td>HTTP 请求失败后的重试次数</td>
+</tr>
+<tr>
+<td><code class="notranslate">stream_max_retries</code></td>
+<td align="right">5</td>
+<td>流式连接中断后的重试次数</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>这也就解释了为什么我们经常看到 <code class="notranslate">Reconnecting... 5/5</code>。</p>
+<p>根据 <a href="https://developers.openai.com/codex/config-reference/" rel="nofollow">Codex 官方配置说明</a>，Codex 默认允许流式连接最多重试 5 次。</p>
+<p>除此之外，在 Codex 的源代码中，还可以发现一段非常关键的<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/responses_retry.rs#L177-L231">连接回退逻辑</a>。</p>
+<p>当 WebSocket 连接多次失败，达到重试上限后，Codex 可以尝试切换到 HTTPS 通信方式。部分错误也可能触发提前切换。</p>
+<p>这就是为什么有时候重连 5 次以后，Codex 突然又可以正常使用了。</p>
+<h2>二、为什么开启系统代理仍然会出现问题？</h2>
+<p>要理解这个问题，首先需要了解两种网络通信方式。</p>
+<h3>1. HTTPS</h3>
+<p>HTTPS 是我们日常上网时非常常见的一种通信方式，例如访问网页、发送请求、获取服务器返回的数据等。</p>
+<h3>2. WebSocket</h3>
+<p>WebSocket 可以在客户端与服务器之间建立一条持续保持的双向通信连接，适合实时传输数据。</p>
+<p>Codex 的部分模型通信和流式输出功能就会使用 WebSocket。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>对比项目</th>
+<th>HTTPS</th>
+<th>WebSocket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通信方式</td>
+<td>请求与响应，也支持流式响应</td>
+<td>持续双向通信</td>
+</tr>
+<tr>
+<td>常见应用</td>
+<td>网页访问、API 请求</td>
+<td>实时通信、流式交互</td>
+</tr>
+<tr>
+<td>连接要求</td>
+<td>HTTPS 请求正常通过</td>
+<td>支持握手升级及长连接</td>
+</tr>
+<tr>
+<td>常用端口</td>
+<td>443</td>
+<td>443</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>问题就在于，<strong>Windows 开启系统代理以后，并不能保证所有应用程序的网络请求都会自动经过该代理。</strong></p>
+<p>根据 <a href="https://learn.chatgpt.com/docs/enterprise/managed-configuration#use-the-system-proxy-for-native-client-requests" rel="nofollow">OpenAI 官方文档</a>，Codex 原生运行环境中有一个名为 <code class="notranslate">respect_system_proxy</code> 的实验性配置选项，用于读取操作系统的代理设置，该选项默认关闭。</p>
+<p>同时，部分登录请求拥有单独的代理回退机制。因此，即使 Codex 可以正常登录账号，也有可能在请求模型时出现连接超时。</p>
+<p>在某些网络环境下，就可能出现下面这种情况。</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 602" role="img" aria-label="Codex 发送消息时尝试连接 WebSocket。成功则接收回复，失败则等待重试。重试达到上限后可尝试切换到 HTTPS，连接可用则接收回复，否则请求失败。" style="display:block;width:100%;max-width:478px;height:auto;margin:28px auto;font-family:system-ui,sans-serif"><g fill="none" stroke="var(--muted, #777)" stroke-width="1.5" stroke-linejoin="round"><path d="M156 48V70M156 110V135M262 169H298M156 203V232M156 272V295M50 329H22V90H50M156 363V394M156 434V457M262 491H354V204"/></g><g fill="var(--muted, #777)"><path transform="translate(156,70) rotate(0)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(156,135) rotate(0)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(298,169) rotate(-90)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(156,232) rotate(0)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(156,295) rotate(0)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(50,90) rotate(-90)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(156,394) rotate(0)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(156,457) rotate(0)" d="M-4 -7L0 0L4 -7Z"/><path transform="translate(354,204) rotate(180)" d="M-4 -7L0 0L4 -7Z"/></g><rect x="70" y="8" width="172" height="40" rx="20" fill="var(--soft, #eee)" stroke="var(--rule, #ccc)"/><text x="156" y="33.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink, currentColor)">Codex 发送消息</text><rect x="50" y="70" width="212" height="40" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ccc)"/><text x="156" y="95.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink, currentColor)">尝试建立 WebSocket 连接</text><path d="M156 135L262 169L156 203L50 169Z" fill="var(--page, white)" stroke="var(--muted, #777)" stroke-width="1.3"/><text x="156" y="174" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--ink, currentColor)">连接成功？</text><rect x="298" y="134" width="112" height="70" rx="12" fill="var(--ink, #222)"/><text x="354" y="164" text-anchor="middle" font-size="16" font-weight="600" fill="var(--page, white)">正常接收</text><text x="354" y="186" text-anchor="middle" font-size="16" font-weight="600" fill="var(--page, white)">模型回复</text><rect x="62" y="232" width="188" height="40" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ccc)"/><text x="156" y="257.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink, currentColor)">等待并重新连接</text><path d="M156 295L262 329L156 363L50 329Z" fill="var(--page, white)" stroke="var(--muted, #777)" stroke-width="1.3"/><text x="156" y="334" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--ink, currentColor)">达到重试上限？</text><rect x="50" y="394" width="212" height="40" rx="10" fill="var(--soft, #eee)" stroke="var(--rule, #ccc)"/><text x="156" y="419.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink, currentColor)">尝试切换到 HTTPS</text><path d="M156 457L262 491L156 525L50 491Z" fill="var(--page, white)" stroke="var(--muted, #777)" stroke-width="1.3"/><text x="156" y="496" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--ink, currentColor)">HTTPS 可用？</text><text x="279" y="160" text-anchor="middle" font-size="14" font-weight="500" fill="var(--muted, #777)">是</text><text x="172" y="222" text-anchor="middle" font-size="14" font-weight="500" fill="var(--muted, #777)">否</text><text x="35" y="320" text-anchor="middle" font-size="14" font-weight="500" fill="var(--muted, #777)">否</text><text x="172" y="383" text-anchor="middle" font-size="14" font-weight="500" fill="var(--muted, #777)">是</text><text x="280" y="482" text-anchor="middle" font-size="14" font-weight="500" fill="var(--muted, #777)">是</text><path d="M156 525V554" fill="none" stroke="var(--muted, #777)" stroke-width="1.5"/><g fill="var(--muted, #777)"><path transform="translate(156,554) rotate(0)" d="M-4 -7L0 0L4 -7Z"/></g><text x="172" y="545" text-anchor="middle" font-size="14" font-weight="500" fill="var(--muted, #777)">否</text><rect x="84" y="554" width="144" height="40" rx="20" fill="var(--soft, #eee)" stroke="var(--rule, #ccc)"/><text x="156" y="579.5" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink, currentColor)">请求失败</text></svg></p>
+<p>这也解释了为什么网页可以正常访问，而 Codex 却需要反复重连。</p>
+<h2>三、实际测试结果</h2>
+<p>在 OpenAI 官方 GitHub 仓库的 <a href="https://github.com/openai/codex/issues/58627" data-hovercard-type="issue" data-hovercard-url="/openai/codex/issues/58627/hovercard">Issue #58627</a> 中，有用户针对这个问题进行了对照测试。</p>
+<p>测试环境为 Windows 11，使用 Codex CLI 0.166.0，通过 ChatGPT 账号登录。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>测试条件</th>
+<th align="right">首轮响应耗时</th>
+<th align="right">重连次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅开启 Windows 系统代理</td>
+<td align="right">114.90 秒</td>
+<td align="right">5 次</td>
+</tr>
+<tr>
+<td>显式设置 HTTPS_PROXY</td>
+<td align="right">6.73 秒</td>
+<td align="right">0 次</td>
+</tr>
+<tr>
+<td>临时开启系统代理支持</td>
+<td align="right">5.06 秒</td>
+<td align="right">0 次</td>
+</tr>
+<tr>
+<td>在配置文件中开启系统代理支持</td>
+<td align="right">4.52 秒</td>
+<td align="right">0 次</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>从这组测试数据可以看到，开启 Codex 对系统代理的支持以后，首次响应时间从接近两分钟缩短到了几秒钟。</p>
+<p>当然，这是特定设备和网络环境下的测试结果，实际效果因人而异。</p>
+<h2>四、如何解决这个问题？</h2>
+<h3>方法一：修改 Codex 配置文件（推荐）</h3>
+<p>这种方法比较简单，不需要修改 Windows 的全局网络设置。</p>
+<p><strong>第一步，打开 Codex 配置目录。</strong></p>
+<p>在键盘上按下 <code class="notranslate">Win + R</code>，输入以下内容。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">%USERPROFILE%\.codex
+</code></pre>
+<p>按下回车，即可进入 Codex 的用户配置目录。</p>
+<p><strong>第二步，找到配置文件。</strong></p>
+<p>找到以下文件，使用记事本或者 VS Code 打开。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">config.toml
+</code></pre>
+<p>建议修改之前先备份一份。</p>
+<p><strong>第三步，开启系统代理支持。</strong></p>
+<p>在配置文件中加入以下内容。</p>
+<div class="highlight highlight-source-toml"><pre class="notranslate">[<span class="pl-en">features</span>]
+<span class="pl-smi">respect_system_proxy</span> = <span class="pl-c1">true</span></pre></div>
+<p>如果配置文件中已经存在 <code class="notranslate">[features]</code>，只需要在原有分组下面添加一行。</p>
+<div class="highlight highlight-source-toml"><pre class="notranslate"><span class="pl-smi">respect_system_proxy</span> = <span class="pl-c1">true</span></pre></div>
+<p>注意不要重复创建 <code class="notranslate">[features]</code> 分组，否则可能导致配置文件解析失败。</p>
+<p><strong>第四步，重新启动 Codex。</strong></p>
+<p>保存配置文件，完全退出 Codex，然后重新打开，创建一个新的对话进行测试。</p>
+<blockquote>
+<p>注意，该选项需要在用户级配置文件中启用，项目目录下的配置文件无法开启这一功能。</p>
+</blockquote>
+<h3>方法二：通过命令行进行对照测试</h3>
+<p>如果已经安装了支持网络诊断的 Codex CLI，可以在修改配置之前进行测试。</p>
+<p>打开 PowerShell，首先执行以下命令。</p>
+<div class="highlight highlight-source-powershell"><pre class="notranslate">codex doctor <span class="pl-k">--</span>network<span class="pl-k">-</span>only</pre></div>
+<p>然后临时开启系统代理支持，再次进行检查。</p>
+<div class="highlight highlight-source-powershell"><pre class="notranslate">codex <span class="pl-k">-</span>c <span class="pl-s"><span class="pl-pds">'</span>features.respect_system_proxy=true<span class="pl-pds">'</span></span> doctor <span class="pl-k">--</span>network<span class="pl-k">-</span>only</pre></div>
+<p>第二条命令只对本次运行生效，不会永久修改配置文件。</p>
+<p>重点观察<a href="https://developers.openai.com/codex/cli/reference/" rel="nofollow">网络诊断</a>输出中的 <code class="notranslate">Responses WebSocket</code> 检查结果。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>检查结果</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">Timeout</code></td>
+<td>连接超时</td>
+</tr>
+<tr>
+<td><code class="notranslate">HTTP 101</code></td>
+<td>WebSocket 握手成功</td>
+</tr>
+<tr>
+<td><code class="notranslate">Connection refused</code></td>
+<td>连接被拒绝</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>如果第一次测试超时，第二次测试成功，就可以尝试使用方法一永久保存配置。</p>
+<h2>五、修改以后依然重连怎么办？</h2>
+<p>如果开启系统代理支持以后仍然出现重连，可以继续检查以下几个方面。</p>
+<h3>1. 检查代理软件是否支持 WebSocket</h3>
+<p>根据 <a href="https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps" rel="nofollow">OpenAI 官方提供的网络要求</a>，Codex 需要能够正常建立以下连接。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">wss://chatgpt.com/
+</code></pre>
+<p>使用 TCP 443 端口。</p>
+<p>代理软件、防火墙以及网络网关需要允许 WebSocket 握手和后续的长连接通信。</p>
+<h3>2. 检查代理软件的分流规则</h3>
+<p>确认相关域名是否经过了正确的代理线路，避免出现浏览器流量经过代理，而 Codex 部分请求直接连接的情况。</p>
+<h3>3. 检查长连接超时</h3>
+<p>如果 Codex 可以正常开始回答，但经常在执行较长任务时中途断开，则需要考虑代理软件或网络网关的空闲超时限制。</p>
+<h3>4. 检查 OpenAI 服务状态</h3>
+<p>可以通过 OpenAI 官方状态页面查看当前服务是否存在异常。</p>
+<p><a href="https://status.openai.com/" rel="nofollow">https://status.openai.com/</a></p>
+<h2>六、总结</h2>
+<p>Codex 出现连续 5 次重连的现象，其中一种常见情况是 WebSocket 连接未能正常建立，在多次尝试失败后，客户端又通过 HTTPS 恢复了通信。</p>
+<p>对于使用 Windows 系统代理的用户，建议优先尝试以下配置。</p>
+<div class="highlight highlight-source-toml"><pre class="notranslate">[<span class="pl-en">features</span>]
+<span class="pl-smi">respect_system_proxy</span> = <span class="pl-c1">true</span></pre></div>
+<p>与其直接减少重试次数，不如先解决连接失败的原因。</p>
+<p>毕竟，我们真正希望达到的效果，是让 Codex 在第一次建立连接时就能够正常工作。</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li><a href="https://github.com/openai/codex">OpenAI Codex 官方源代码</a></li>
+<li><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/responses_retry.rs#L177-L231">Codex 网络重试逻辑</a></li>
+<li><a href="https://learn.chatgpt.com/docs/enterprise/managed-configuration#use-the-system-proxy-for-native-client-requests" rel="nofollow">OpenAI 官方系统代理配置说明</a></li>
+<li><a href="https://github.com/openai/codex/issues/58627" data-hovercard-type="issue" data-hovercard-url="/openai/codex/issues/58627/hovercard">GitHub Issue #58627</a></li>
+<li><a href="https://github.com/openai/codex/issues/29958" data-hovercard-type="issue" data-hovercard-url="/openai/codex/issues/29958/hovercard">GitHub Issue #29958</a></li>
+</ul></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://duhaitao784-cmyk.github.io">Haitao's Blog</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if(""!=""){
+    var startSite=new Date("");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行"+diffDay+"天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek v2.22 https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+</script>
+
+
+</html>
