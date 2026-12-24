@@ -162,40 +162,40 @@ Reconnecting... 5/5
 <p>这也解释了为什么网页可以正常访问，而 Codex 却需要反复重连。</p>
 <h2>三、实际测试结果</h2>
 <p>在 OpenAI 官方 GitHub 仓库的 <a href="https://github.com/openai/codex/issues/58627" data-hovercard-type="issue" data-hovercard-url="/openai/codex/issues/58627/hovercard">Issue #58627</a> 中，有用户针对这个问题进行了对照测试。</p>
-<p>测试环境为 Windows 11，使用 Codex CLI 0.166.0，通过 ChatGPT 账号登录。</p>
+<p>测试环境为 Windows 11 Pro，使用桌面版内置的 Codex CLI 0.166.0-alpha.5.1，通过 ChatGPT 账号登录。以下数据测量的是已认证的 Responses WebSocket 握手耗时。</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
 <th>测试条件</th>
-<th align="right">首轮响应耗时</th>
-<th align="right">重连次数</th>
+<th align="right">WebSocket 握手耗时</th>
+<th>结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>仅开启 Windows 系统代理</td>
-<td align="right">114.90 秒</td>
-<td align="right">5 次</td>
+<td>仅开启 Windows 系统代理（两次对照）</td>
+<td align="right">15.035 秒 / 15.014 秒</td>
+<td>超时</td>
 </tr>
 <tr>
-<td>显式设置 HTTPS_PROXY</td>
-<td align="right">6.73 秒</td>
-<td align="right">0 次</td>
+<td>临时设置进程级代理环境变量</td>
+<td align="right">1.653 秒</td>
+<td>HTTP 101</td>
 </tr>
 <tr>
-<td>临时开启系统代理支持</td>
-<td align="right">5.06 秒</td>
-<td align="right">0 次</td>
+<td>单次运行时开启系统代理支持</td>
+<td align="right">1.316 秒</td>
+<td>HTTP 101</td>
 </tr>
 <tr>
-<td>在配置文件中开启系统代理支持</td>
-<td align="right">4.52 秒</td>
-<td align="right">0 次</td>
+<td>在用户配置文件中开启系统代理支持</td>
+<td align="right">1.375 秒</td>
+<td>HTTP 101</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<p>从这组测试数据可以看到，开启 Codex 对系统代理的支持以后，首次响应时间从接近两分钟缩短到了几秒钟。</p>
-<p>当然，这是特定设备和网络环境下的测试结果，实际效果因人而异。</p>
+<p>HTTP 101 表示 WebSocket 握手成功。该报告还验证了相关配置下的实际推理请求，并在部分测试中验证了工具调用后的回复。</p>
+<p>需要注意，这里测量的<strong>不是模型首次响应时间</strong>。这是特定设备、网络和 CLI 版本下的测试结果，报告没有测试重启后的桌面界面，也不能说明所有重连问题都由同一原因引起。</p>
 <h2>四、如何解决这个问题？</h2>
 <h3>方法一：修改 Codex 配置文件（推荐）</h3>
 <p>这种方法比较简单，不需要修改 Windows 的全局网络设置。</p>
