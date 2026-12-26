@@ -6,6 +6,8 @@
 
 本文以 Windows 上的 VMware Workstation Pro 和 CentOS 7 为例，使用 NAT 网络模式，介绍三种配置静态 IP 的方式。
 
+> [CentOS Linux 7 已于 2024 年 6 月 30 日停止维护](https://www.centos.org/centos-linux/)；本文仅用于本地学习或维护旧环境，新环境请选择仍受支持的发行版。
+
 ## 一、配置 VMware 虚拟网络
 
 首先，打开虚拟机设置，选择 **网络适配器 → NAT 模式**。

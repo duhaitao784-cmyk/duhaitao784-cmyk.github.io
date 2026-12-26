@@ -80,6 +80,9 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>在使用 VMware 搭建 Linux 开发环境时，虚拟机通常通过 DHCP 自动获取 IP 地址。重启后 IP 地址可能发生变化，导致 SSH 远程连接、数据库连接等需要重新配置。</p>
 <p>为了解决这个问题，我们可以为虚拟机配置一个固定的静态 IP 地址。</p>
 <p>本文以 Windows 上的 VMware Workstation Pro 和 CentOS 7 为例，使用 NAT 网络模式，介绍三种配置静态 IP 的方式。</p>
+<blockquote>
+<p><a href="https://www.centos.org/centos-linux/" rel="nofollow">CentOS Linux 7 已于 2024 年 6 月 30 日停止维护</a>；本文仅用于本地学习或维护旧环境，新环境请选择仍受支持的发行版。</p>
+</blockquote>
 <h2>一、配置 VMware 虚拟网络</h2>
 <p>首先，打开虚拟机设置，选择 <strong>网络适配器 → NAT 模式</strong>。</p>
 <p>然后在 VMware 顶部菜单栏中，依次点击 <strong>编辑 → 虚拟网络编辑器 → 更改设置 → VMnet8</strong>。</p>
