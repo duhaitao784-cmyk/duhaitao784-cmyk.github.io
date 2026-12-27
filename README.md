@@ -1,6 +1,6 @@
 # 文章浏览量备份
 
-备份时间（北京时间） 2026-12-27 03:45:05
+备份时间（北京时间） 2026-12-28 03:46:23
 
 | 文章 | 累计浏览量 | 历史基数 | 最近一次原始读数 | 已确认重置次数 | 状态 |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -8,7 +8,7 @@
 | [写在第一篇：把想明白的事记下来](https://duhaitao784-cmyk.github.io/post/1.html) | 2 | 0 | 2 | 0 | 正常 |
 | [如何在 Claude Code 中接入 DeepSeek？Windows、Linux、macOS 完整配置教程](https://duhaitao784-cmyk.github.io/post/5.html) | 4 | 0 | 4 | 0 | 正常 |
 | [Windows 开了系统代理，为什么 Codex 还要重连 5 次？](https://duhaitao784-cmyk.github.io/post/4.html) | 6 | 0 | 6 | 0 | 正常 |
-| [VMware 虚拟机 CentOS 7 配置静态 IP 教程](https://duhaitao784-cmyk.github.io/post/6.html) | 5 | 0 | 5 | 0 | 正常 |
+| [VMware 虚拟机 CentOS 7 配置静态 IP 教程](https://duhaitao784-cmyk.github.io/post/6.html) | 6 | 0 | 6 | 0 | 正常 |
 
 ## 如何使用
 
